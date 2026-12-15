@@ -26,10 +26,6 @@
 }
 .nav-menu a:hover { background: var(--c-fondo); color: var(--c-marca); }
 .nav-menu a[aria-current="page"] { color: var(--c-marca); background: var(--c-marca-claro); border-bottom-color: var(--c-marca); font-weight: 600; }
-.nav-menu .nav-translate a {
-  border: 1px solid var(--c-marca); border-bottom-width: 1px; color: var(--c-marca); font-weight: 600;
-}
-.nav-menu .nav-translate a:hover { background: var(--c-marca-claro); color: var(--c-marca-hover); }
 .nav-toggle {
   display: flex; flex-direction: column; justify-content: center; gap: 5px;
   width: 44px; height: 44px; margin-left: auto; padding: 10px;
@@ -49,7 +45,6 @@
 @media (min-width: 1024px) {
   .navbar { padding-inline: var(--sp-6); gap: 8px; }
   .nav-brand { flex-basis: 100%; padding-block: 4px 8px; }
-  .nav-menu .nav-translate { margin-left: auto; }
   .nav-menu, .nav-menu.is-open { display: flex; flex-direction: row; align-items: center; position: static; padding: 0; border: none; box-shadow: none; max-height: none; overflow: visible; }
   .nav-toggle { display: none; }
 }
