@@ -20,8 +20,26 @@
     return file === '' ? 'index.html' : file;
   }
 
+  // Botón "English": abre la página actual en el traductor automático de Google.
+  // No se carga ningún script de terceros en este sitio; solo se enlaza.
+  // Se omite en local (file://, localhost) y dentro del propio visor de traducción.
+  function translateUrl() {
+    const loc = window.location;
+    const host = loc.hostname;
+    const enlazable = /^https?:$/.test(loc.protocol) &&
+      host !== 'localhost' && host !== '127.0.0.1' &&
+      !/(^|\.)translate\.(goog|google\.com)$/.test(host);
+    if (!enlazable) return null;
+    return 'https://translate.google.com/translate?sl=es&tl=en&u=' +
+      encodeURIComponent(loc.href.split('#')[0]);
+  }
+
   function buildHeader() {
     const cur = currentPage();
+    const tUrl = translateUrl();
+    const translateItem = tUrl
+      ? `<li class="nav-translate"><a href="${tUrl}" target="_blank" rel="noopener" lang="en" hreflang="en" title="Traducción automática al inglés con Google Translate (no revisada; el texto de referencia es el español)" aria-label="English: abrir esta página con traducción automática al inglés (se abre en una pestaña nueva, servicio de Google; texto de referencia en español)">English <span aria-hidden="true">↗</span></a></li>`
+      : '';
     const navItems = PAGES.map(p => {
       const isCurrent = cur === p.href;
       return `<li><a href="${p.href}"${isCurrent ? ' aria-current="page"' : ''}>${p.label}</a></li>`;
@@ -42,6 +60,7 @@
     </button>
     <ul class="nav-menu" id="nav-menu" role="list">
       ${navItems}
+      ${translateItem}
     </ul>
   </nav>
 </header>`;
@@ -55,7 +74,7 @@
       <div class="footer-brand footer-brand-wide">
         <a class="footer-logo" href="index.html">MAPEX-ADHEFAR Hub</a>
         <p>Herramienta digital de apoyo profesional basada en la Guía MAPEX-ADHEFAR para la medición, monitorización y mejora de la adherencia en consultas externas de Farmacia Hospitalaria.</p>
-        <p class="footer-privacy-notice">No se han detectado cookies, analítica ni comunicaciones a servidor. El cuadro de mando de implantación puede guardar configuración local del servicio en el navegador.</p>
+        <p class="footer-privacy-notice">No se han detectado cookies, analítica ni comunicaciones a servidor. El cuadro de mando de implantación puede guardar configuración local del servicio en el navegador. Esta declaración se refiere a este sitio: el botón «English» abre la página en Google Translate, un servicio de terceros ajeno a este sitio, con traducción automática no revisada; el texto de referencia es el español.</p>
       </div>
       <div class="footer-col">
         <h4>Para profesionales</h4>
