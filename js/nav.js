@@ -55,7 +55,7 @@
       <div class="footer-brand footer-brand-wide">
         <a class="footer-logo" href="index.html">MAPEX-ADHEFAR Hub</a>
         <p>Herramienta digital de apoyo profesional basada en la Guía MAPEX-ADHEFAR para la medición, monitorización y mejora de la adherencia en consultas externas de Farmacia Hospitalaria.</p>
-        <p class="footer-privacy-notice">No se han detectado cookies, analítica ni comunicaciones a servidor. El cuadro de mando de implantación puede guardar configuración local del servicio en el navegador.</p>
+        <p class="footer-privacy-notice">No se han detectado cookies, analítica ni comunicaciones a servidor. El cuadro de mando de implantación puede guardar configuración local del servicio en el navegador. Las herramientas externas enlazadas (p. ej., CMO Enfermedades Raras) se alojan en otro sitio y tienen su propio aviso legal y de privacidad.</p>
       </div>
       <div class="footer-col">
         <h4>Para profesionales</h4>
@@ -73,6 +73,7 @@
           <li><a href="pacientes.html">Para pacientes</a></li>
           <li><a href="acerca.html#citar">Cómo citar la guía</a></li>
           <li><a href="https://www.sefh.es/mapex" target="_blank" rel="noopener">sefh.es/mapex ↗</a></li>
+          <li><a href="herramientas.html#cmo-raras">CMO Enfermedades Raras (externa)</a></li>
         </ul>
       </div>
       <div class="footer-col footer-legal-links">
